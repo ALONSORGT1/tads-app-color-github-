@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorLab - Selector de Colores RGB</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid px-0">
+        <!-- Header moderno -->
+        <header class="main-header">
+            <div class="container py-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h1 class="display-5 fw-bold text-white mb-2">
+                            <i class="fas fa-palette me-3"></i>ColorLab RGB
+                        </h1>
+                        <p class="lead text-light mb-0">Explora y crea colores personalizados con precisión</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="color-stats">
+                            <span class="badge bg-light text-dark me-2">
+                                <i class="fas fa-tint me-1"></i>16.7M colores
+                            </span>
+                            <span class="badge bg-primary">
+                                <i class="fas fa-sliders-h me-1"></i>Controles RGB
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="container py-5">
+            <div class="row">
+                <!-- Panel izquierdo - Visualización de color -->
+                <div class="col-lg-6 mb-5">
+                    <div class="card modern-card border-0 shadow-lg">
+                        <div class="card-header bg-gradient-primary text-white">
+                            <h3 class="h4 mb-0">
+                                <i class="fas fa-eye me-2"></i>Visualizador de Color
+                            </h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Display principal del color -->
+                            <div class="color-preview-container mb-4">
+                                <div id="colorDisplay" class="color-display-main">
+                                    <div class="color-display-content">
+                                        <i class="fas fa-palette display-icon"></i>
+                                        <div class="color-info-display">
+                                            <span class="color-hex" id="hexValueDisplay">#7F7F7F</span>
+                                            <span class="color-rgb" id="rgbValueDisplay">rgb(127, 127, 127)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="preview-controls mt-3">
+                                    <button class="btn btn-outline-light btn-sm me-2" id="copyHex">
+                                        <i class="fas fa-copy me-1"></i>Copiar HEX
+                                    </button>
+                                    <button class="btn btn-outline-light btn-sm" id="copyRgb">
+                                        <i class="fas fa-copy me-1"></i>Copiar RGB
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Valores RGB y HEX -->
+                            <div class="color-values-card">
+                                <h5 class="mb-3"><i class="fas fa-info-circle me-2"></i>Valores del Color</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                            <div class="value-box">
+                                            <label class="form-label text-muted small">Código RGB</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-dark-blue text-white">
+                                                    <i class="fas fa-code"></i>
+                                                </span>
+                                                <input type="text" class="form-control" id="rgbValue" placeholder="rgb(127, 127, 127)" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="value-box">
+                                            <label class="form-label text-muted small">Código HEX</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-dark-blue text-white">
+                                                    <i class="fas fa-hashtag"></i>
+                                                </span>
+                                                <input type="text" class="form-control" id="hexValue" placeholder="#7F7F7F" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de entrada manual -->
+                    <div class="card modern-card border-0 shadow-lg mt-4">
+                        <div class="card-header bg-gradient-secondary text-white">
+                            <h3 class="h4 mb-0">
+                                <i class="fas fa-keyboard me-2"></i>Entrada Manual RGB
+                            </h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label class="form-label text-danger fw-bold" for="redInput">
+                                            <i class="fas fa-circle me-1"></i>Rojo (0-255)
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="redInput" min="0" max="255" value="127" placeholder="0-255">
+                                            <span class="input-group-text bg-danger text-white">R</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label class="form-label text-success fw-bold" for="greenInput">
+                                            <i class="fas fa-circle me-1"></i>Verde (0-255)
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="greenInput" min="0" max="255" value="127" placeholder="0-255">
+                                            <span class="input-group-text bg-success text-white">G</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label class="form-label text-info fw-bold" for="blueInput">
+                                            <i class="fas fa-circle me-1"></i>Azul (0-255)
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="blueInput" min="0" max="255" value="127" placeholder="0-255">
+                                            <span class="input-group-text bg-info text-white">B</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button class="btn btn-primary-gradient me-2" id="applyValues">
+                                    <i class="fas fa-paint-roller me-1"></i>Aplicar Valores
+                                </button>
+                                <button class="btn btn-outline-secondary" id="clearValues">
+                                    <i class="fas fa-eraser me-1"></i>Limpiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel derecho - Controles -->
+                <div class="col-lg-6">
+                    <!-- Controles deslizantes -->
+                    <div class="card modern-card border-0 shadow-lg mb-4">
+                        <div class="card-header bg-gradient-primary text-white">
+                            <h3 class="h4 mb-0">
+                                <i class="fas fa-sliders-h me-2"></i>Controles RGB
+                            </h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Control Rojo -->
+                            <div class="control-item mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <span class="control-label text-danger fw-bold">
+                                            <i class="fas fa-fire me-1"></i>Rojo
+                                        </span>
+                                        <span class="control-value badge bg-danger" id="redValue">127</span>
+                                    </div>
+                                </div>
+                                <input type="range" class="form-range slider-red" id="redSlider" min="0" max="255" value="127" title="Controla el valor del componente rojo (0-255)">
+                                <div class="slider-labels">
+                                    <span>0</span>
+                                    <span>255</span>
+                                </div>
+                            </div>
+
+                            <!-- Control Verde -->
+                            <div class="control-item mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <span class="control-label text-success fw-bold">
+                                            <i class="fas fa-leaf me-1"></i>Verde
+                                        </span>
+                                        <span class="control-value badge bg-success" id="greenValue">127</span>
+                                    </div>
+                                </div>
+                                <input type="range" class="form-range slider-green" id="greenSlider" min="0" max="255" value="127" title="Controla el valor del componente verde (0-255)">
+                                <div class="slider-labels">
+                                    <span>0</span>
+                                    <span>255</span>
+                                </div>
+                            </div>
+
+                            <!-- Control Azul -->
+                            <div class="control-item mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <span class="control-label text-info fw-bold">
+                                            <i class="fas fa-tint me-1"></i>Azul
+                                        </span>
+                                        <span class="control-value badge bg-info" id="blueValue">127</span>
+                                    </div>
+                                </div>
+                                <input type="range" class="form-range slider-blue" id="blueSlider" min="0" max="255" value="127" title="Controla el valor del componente azul (0-255)">
+                                <div class="slider-labels">
+                                    <span>0</span>
+                                    <span>255</span>
+                                </div>
+                            </div>
+
+                            <!-- Botones de acción -->
+                            <div class="action-buttons mt-4 pt-3 border-top">
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <button class="btn btn-primary-gradient w-100" id="randomColor">
+                                            <i class="fas fa-random me-2"></i>Color Aleatorio
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <button class="btn btn-secondary-gradient w-100" id="resetColor">
+                                            <i class="fas fa-redo me-2"></i>Reiniciar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Entrada de texto -->
+                    <div class="card modern-card border-0 shadow-lg">
+                        <div class="card-header bg-gradient-secondary text-white">
+                            <h3 class="h4 mb-0">
+                                <i class="fas fa-font me-2"></i>Entrada por Texto
+                            </h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-code me-1"></i>Formato RGB
+                                </label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="rgbStringInput" 
+                                           placeholder="rgb(255, 100, 50) o 255, 100, 50">
+                                    <button class="btn btn-info" type="button" id="parseRgbString" title="Aplicar formato RGB">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text mt-2">
+                                    <small>
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Formatos aceptados: <code>rgb(255, 100, 50)</code>, <code>255, 100, 50</code>, <code>255 100 50</code>
+                                    </small>
+                                </div>
+                            </div>
+                            <div id="rgbStringError" class="alert alert-danger d-none mt-3" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <!-- Instrucciones (colapsable) -->
+                    <div class="card modern-card border-0 shadow-lg mt-4">
+                        <div class="card-header bg-gradient-info text-white" data-bs-toggle="collapse" data-bs-target="#instructionsCollapse" style="cursor: pointer;">
+                            <h3 class="h4 mb-0 d-flex justify-content-between align-items-center">
+                                <span>
+                                    <i class="fas fa-question-circle me-2"></i>Instrucciones de Uso
+                                </span>
+                                <i class="fas fa-chevron-down"></i>
+                            </h3>
+                        </div>
+                        <div class="collapse show" id="instructionsCollapse">
+                            <div class="card-body p-4">
+                                <div class="instructions-content">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="instruction-item">
+                                                <div class="instruction-icon bg-primary">
+                                                    <i class="fas fa-sliders-h"></i>
+                                                </div>
+                                                <div class="instruction-text">
+                                                    <h6>Controles Deslizantes</h6>
+                                                    <p class="small mb-0">Arrastra los controles para ajustar los valores RGB en tiempo real.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="instruction-item">
+                                                <div class="instruction-icon bg-success">
+                                                    <i class="fas fa-keyboard"></i>
+                                                </div>
+                                                <div class="instruction-text">
+                                                    <h6>Entrada Manual</h6>
+                                                    <p class="small mb-0">Escribe valores (0-255) y presiona "Aplicar Valores".</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="instruction-item">
+                                                <div class="instruction-icon bg-info">
+                                                    <i class="fas fa-font"></i>
+                                                </div>
+                                                <div class="instruction-text">
+                                                    <h6>Entrada por Texto</h6>
+                                                    <p class="small mb-0">Ingresa formato RGB completo y presiona la flecha.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="instruction-item">
+                                                <div class="instruction-icon bg-warning">
+                                                    <i class="fas fa-random"></i>
+                                                </div>
+                                                <div class="instruction-text">
+                                                    <h6>Color Aleatorio</h6>
+                                                    <p class="small mb-0">Genera un color RGB aleatorio automáticamente.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-light border mt-3">
+                                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                                        <strong>Tip:</strong> Haz clic en el área de color para copiar el código HEX al portapapeles.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer mt-5">
+            <div class="container py-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-white mb-3">
+                            <i class="fas fa-cube me-2"></i>ColorLab RGB
+                        </h5>
+                        <p class="text-light mb-0 small">
+                            Herramienta interactiva para diseño y desarrollo web. 
+                            Perfecta para diseñadores y desarrolladores.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="footer-info">
+                            <span class="badge bg-light text-dark">
+                                <i class="fas fa-code me-1"></i>TALLER AVANZADO DE DESARROLLO DE SISTEMAS
+                            </span>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-light opacity-75">
+                                &copy; 2024 ColorLab RGB. Todos los derechos reservados.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JS personalizado -->
+    <script src="script.js"></script>
+</body>
+</html>
